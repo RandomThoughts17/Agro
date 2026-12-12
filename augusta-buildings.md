@@ -51,3 +51,8 @@ At 7.5% mortgage instead of 7%: subtract ~$88/mo per building (~$175 both).
 - Owner cannot place tenants; management company controls leasing (hands-off).
 - HOA $705/building = ~20% of rent — the main drag; structure applies to all Westwood Village buildings, self-managing not possible in complex.
 - Verify before any offer: rent roll + leases in writing, HOA budget/reserves and what $705 covers, management agreement terms, insurance quote, tax bill, 97% occupancy evidence.
+
+## Tax correction (checked 12 Dec 2026)
+Agent-stated tax $3,500/yr is understated. Public tax history for 2908: 2026 tax **$4,687/yr** ($391/mo), assessed value $167,122 (=40% of county fair market value ~$417,805), Tax District 002 at 26.28 mills + fees. History: 2025 $4,118; 2024 $3,836; 2023 $3,430 — rising ~12-17%/yr recently.
+- Buying at $330–345k does NOT automatically reset tax to purchase price; county FMV ($418k) already exceeds price. Appeal with sale price could reduce FMV: at $345k FMV tax ≈ $3,922/yr; at $330k ≈ $3,764/yr (incl. ~$295 fees, if appeal succeeds).
+- Corrected cash flow: subtract ~$99/mo per building from tables above at current tax (e.g. $345k: ~$276/mo before reserves, roughly break-even after reserves).
