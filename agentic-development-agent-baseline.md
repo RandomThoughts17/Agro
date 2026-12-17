@@ -28,7 +28,7 @@ Maintain an agent-only **Agent Baseline**: all ~10 domain services (loyalty, not
 1. Intent created (`intent.md`), spec written and approved (`spec.md`).
 2. Agent builds the change in its own sandbox; unit, component, and contract tests run there.
 3. The agent **declares** what it touched — services, entry points, downstream writes, test journeys. The platform **provisions** the ephemeral forks deterministically from a service catalog. Agent declares, platform provisions, agent validates.
-4. Smoke and end-to-end synthetic journeys run against the sandbox with the routing header.
+4. A bot creates a fresh synthetic sign-up (backend sign-up/sign-in) for the sandbox, and smoke and end-to-end synthetic journeys run against the sandbox with the routing header, as that sandbox's own synthetic customer.
 5. The agent returns an **evidence pack**: diff, test results, traces/logs tagged by intent ID, screenshots if there is UI, and any contract changes.
 6. Human review gate → merge → shared QA regression/UAT → staging/production.
 
@@ -38,7 +38,7 @@ Trigger choice: industry practice is often a draft MR/PR that triggers the previ
 
 Because the baseline is agent-only (no human QA/UAT sign-off there), the cost-driven leaning is to **share the database** to reuse existing data and avoid paying for a database per sandbox. Partitioning, if it is needed at all, is about parallel agents not interfering with each other — not about cost or separate databases. Treat it as a tiered escalation, not a default:
 
-- **Level 0 — no partitioning (starting point).** Shared database as-is; each sandbox test creates its own synthetic customer and orders, so natural keys (customer ID) separate the data with no schema change. Reference/master data (menu, stores, configuration, pricing) is shared, read-only. This is likely sufficient for order checkout/submit.
+- **Level 0 — no partitioning (starting point).** Shared database as-is; each sandbox test runs as its own synthetic customer, so natural keys (customer ID) separate the data with no schema change. Reference/master data (menu, stores, configuration, pricing) is shared, read-only. This is likely sufficient for order checkout/submit. Shan's planned mechanism: a bot performs a fresh backend sign-up/sign-in per sandbox, so every sandbox test gets a brand-new synthetic identity and its own orders/loyalty state. Guardrails: synthetic identity creation exists only in the Agent Baseline (a test identity path / allowlisted synthetic accounts, never enabled in QA or production), one unique identity per sandbox, accounts flagged synthetic and cleaned up on teardown.
 - **Where level 0 breaks:** shared mutable entities. Two agents testing loyalty points on the same customer, decrementing the same inventory, or an assertion like "exactly one order exists" while another agent creates one — producing random test failures unrelated to the agent's own change. The risk is agent-vs-agent, not agent-vs-human.
 - **Level 1 — `sandbox_id` tag** on transactional rows/documents, for cleanup, traceability in Splunk, and scoping assertions. Add it only when cross-agent interference or cleanup pain actually appears; note that it means touching schemas.
 - **Level 2 — enforced isolation:** Row-Level Security (Azure SQL), schema-per-sandbox, or a per-sandbox MongoDB database in the same cluster. Only for proven interference or destructive/contract-phase migrations. Do not start here.
@@ -67,8 +67,8 @@ Confirmed stack: the system already runs in Azure, with Azure SQL Server, MongoD
 - **MongoDB:** same tiers. Level 0: synthetic customers, natural keys. Level 1: a `sandboxId` field on transactional documents with compound indexes and a TTL index so sandbox data auto-purges. Level 2: a per-sandbox database in the same cluster — still no new cluster.
 - **Azure Cache for Redis:** same instance, key prefix per sandbox (`sbx-<intent>:...`), prefixed pub/sub channels, and no `FLUSH` operations from sandboxes.
 - **Azure Service Bus:** same namespace. Per-sandbox queue, or a topic subscription with a SQL filter rule on a `sandboxId` application property — the baseline subscription excludes sandbox-tagged messages, the sandbox subscription accepts only its own. `AutoDeleteOnIdle` handles teardown. Queues are never shared between baseline and ephemeral consumers.
-- **Compute and routing (to evaluate, not decided):** AKS with a namespace per sandbox and ingress/service-mesh header routing, or Azure Container Apps revisions with traffic labels. Azure API Management can be the entry point that injects and propagates the sandbox header. Each sandbox gets a managed identity with least-privilege RBAC, secrets stay in Key Vault, and per-sandbox configuration uses a label in Azure App Configuration.
-- **Cost:** ephemeral compute scales to zero / shuts down on TTL, the baseline scales down off-hours, and shared data/messaging instances avoid per-sandbox instance cost entirely.
+- **Compute (assumed AKS, to confirm):** namespace per sandbox, kept deliberately small — Shan does not want many cores running. Baseline runs 1 replica per service (2 only where stability or the entry point needs it); ephemeral forks run exactly 1 pod per touched service. Small CPU/memory requests with limits, a per-sandbox namespace ResourceQuota capping pods/cores, no HPA for sandboxes, and TTL shutdown. Header routing mechanism still to choose (ingress/service mesh, with Azure API Management as a possible entry point that injects and propagates the sandbox header). Each sandbox gets a managed identity with least-privilege RBAC, secrets stay in Key Vault, and per-sandbox configuration uses a label in Azure App Configuration.
+- **Cost:** 1–2 pods maximum per service, ephemeral compute shuts down on TTL, the baseline scales down off-hours, and shared data/messaging instances avoid per-sandbox instance cost entirely.
 
 ## Industry precedent
 
@@ -87,7 +87,7 @@ Sources:
 
 ## Open questions
 
-- Compute platform: AKS, Azure Container Apps, or App Service — and which header-routing mechanism (ingress/service mesh, Container Apps traffic labels, API Management)?
+- Compute assumed AKS (confirm) with 1 replica per baseline service (2 maximum where needed) and exactly 1 pod per ephemeral fork — which header-routing mechanism (ingress/service mesh, API Management)?
 - How much of the service flow is synchronous HTTP/gRPC vs event-driven?
 - Build the sandbox layer in-house, or buy (e.g. Signadot-like) and focus on the agent/governance layer?
 
@@ -102,3 +102,5 @@ Sources:
 - **Separate databases per sandbox are expensive — share the same database and existing data, since the baseline is agent-only?** → Yes. Shared instances with logical separation where needed; cost controlled by TTL shutdown of ephemeral forks and baseline scale-down off-hours, since baseline idle cost dominates.
 - **What is the stack?** → Azure: Azure SQL Server, MongoDB, Redis cache, Azure Service Bus — hence the Azure implementation sketch above.
 - **Why partitioning at all — don't want it?** → Fair pushback; partitioning is only about parallel agents not interfering, not cost. Tiered model: level 0 (no partitioning, unique synthetic customer per sandbox) is the starting point; add a `sandbox_id` tag (level 1) or enforced isolation (level 2) only on evidence of interference, cleanup pain, or destructive migrations. Queues are still never shared and Service Bus subscriptions stay filtered — those are cheap logical objects, not schema partitioning.
+- **How does each sandbox get its own synthetic customer at level 0?** → Shan's plan: a bot creates a fresh sign-up per sandbox (backend sign-up/sign-in), so each sandbox test runs as its own synthetic customer with its own orders/loyalty state. Guardrails: synthetic identity creation only in the Agent Baseline (test identity path / allowlisted synthetic accounts, never in QA/prod), unique identity per sandbox, flagged synthetic, cleaned up on teardown.
+- **What compute, and how big?** → Safely assume AKS. Keep it simple and stable enough for agent testing without many cores running: baseline 1 replica per service (2 maximum where stability/entry point needs it), ephemeral forks exactly 1 pod per touched service, small requests/limits, per-sandbox namespace ResourceQuota, no HPA for sandboxes, TTL shutdown. Header-routing mechanism still to choose.
