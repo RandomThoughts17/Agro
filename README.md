@@ -9,6 +9,7 @@ This repo started as one IT guy's working notes on farmland investment — wheth
 ### Money and property
 - `agriculture-investment-log/` — the original running log: OCI rules for buying farmland in India, Tamil Nadu place selection, India vs Georgia, farmland vs stocks, tax, North Georgia low-maintenance options, rental vs farm vs stocks, and open questions.
 - `research/` — full research reports on OCI/farmland in Southern India, India vs Georgia agriculture, and farmland versus stocks (Georgia rentals vs low-maintenance cash-crop farm vs VOO).
+- `rent-analysis-search-rules.md` — complete end-to-end rental search rules: hard gates (2-bed units, under-5-mile interstate/highway, crime, flood, legal units), 100-point scoring, decision bands, daily watch, reporting format, and pre-offer verification.
 - `augusta-buildings.md` — Raes Creek, Augusta twin-quad expense, cash-flow, valuation, and negotiation tables.
 
 ### Family and estate
