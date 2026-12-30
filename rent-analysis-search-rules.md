@@ -1,6 +1,6 @@
 # Rental search rules — complete, end to end
 **As of 24 December 2026 (Revision 4 + 23 Dec review tier + 24 Dec highway gate)**
-For Shanmuga Sivapragasam. Search-and-report only: never contact agents, book tours, request documents, or make offers without Shan's explicit say-so for that specific step.
+Search-and-report only: never contact agents, book tours, request documents, or make offers without Shan's explicit say-so for that specific step.
 
 ## 1. What to buy
 - **Quads preferred**, triplexes always acceptable, duplexes only if they score great (65+, ideally 70+).
