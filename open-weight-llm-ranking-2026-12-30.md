@@ -50,6 +50,24 @@ Scores are relative to the selected set, from 0–10. Weighted total = sum(score
 - **Practical implication for a 24GB GPU:** Muse Glimmer 1.5 and Qwen3.8-27B are the most straightforward fits at 4-bit precision; Qwen4-35B-A3B is possible with suitable quantization/offloading but has a larger stored footprint than its name suggests. The other ranked models are primarily hosted-API or multi-GPU/server models.
 - **Limitations:** Scores are relative to this selected set and based on public information available on 30 December 2026. Benchmark scoring primarily anchors on Artificial Analysis v5.1/v5.1.1, supplemented by Arena and model-specific coding, tool-use, and multimodal results; scores from different Artificial Analysis index versions are not directly comparable. Speed is necessarily approximate because hosted throughput, reasoning effort, quantization, batching, and hardware differ substantially across reports.
 
+## Multimodal and voice
+
+Among the ranked models:
+
+- **Image input:** DeepSeek V4.1 Flash 1214, Mistral 5 Nano Preview, and Mistral 5 Flash Preview.
+- **Image + video input:** Qwen4-35B-A3B, Muse Glimmer 1.5 30B, GLM-5.4, Qwen3.8-27B, Kimi K3.1 Pro, and Tencent Hy4.
+- **Image + video + audio input:** MiMo-V2.6-Pro only. It accepts speech/audio but returns text only; Xiaomi's text-to-speech is a separate, API-only product, while its speech recognition is open-source.
+- **Text only:** Amazon Ergo 1.0.
+- **Speech output:** none of the 11 ranked models speaks back natively; all are text-output models.
+
+True voice models outside this ranking:
+
+- **Qwen3-Omni-30B-A3B-Instruct** — the strongest open omni option: text, image, audio, and video input with streaming speech output, Apache 2.0, roughly 30B total / 3B active parameters. A 4-bit build is the plausible route on a 24GB RTX 3090, although serving-stack support for its speech “Talker” component is still uneven.
+- **MiniCPM-o 4.5** — 9B, full-duplex voice plus video, Apache 2.0, about 11GB in int4, so it fits comfortably on a 24GB RTX 3090.
+- **Haru-4B** — newer full-duplex speech model, Apache 2.0, about 12GB of GPU memory, nine languages.
+
+Short version: for frontier audio *understanding*, MiMo-V2.6-Pro; for a local model that actually *talks*, MiniCPM-o 4.5 today, or Qwen3-Omni for the smarter omni model if the setup friction is acceptable.
+
 ## Sources
 
 - Artificial Analysis Intelligence Index v5.1: https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5-1?ref=edgewisely.com
@@ -60,3 +78,6 @@ Scores are relative to the selected set, from 0–10. Weighted total = sum(score
 - MiMo-V2.6-Pro checkpoint size: https://ai.satyajit.si/articles/mimo-v2-6
 - Qwen4-35B-A3B download sizes: https://huiahub.com/blog/run-qwen4-locally
 - Mistral 5 and Muse Glimmer 1.5 sizes: https://pimento.cloud/en/blog/muse-glimmer-1-5-vs-mistral-5
+- MiMo-V2.6 voice stack and modalities: https://aitooltier.com/tools/mimo
+- Qwen3-Omni open-weights overview: https://artrealmai.com/article/qwen3-omni-open-weights-omni-modal-llm
+- Open-source speech-to-speech models compared: https://vdf.ai/blog/open-source-speech-to-speech-models/
