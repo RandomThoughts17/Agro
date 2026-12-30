@@ -20,6 +20,7 @@ This repo started as one IT guy's working notes on farmland investment — wheth
 
 ### Technology and AI
 - `open-models-storage.md` — storage and download choices for running open models locally on Mac plus Linux/GPU.
+- `open-weight-llm-ranking-2026-12-30.md` — weighted ranking of the leading open-weight LLMs as of 30 December 2026, with parameters, download sizes, scores, and notes.
 - `comparison-between-local-and-claude-code-agents.md` — validation protocol comparing a local agent setup against Claude Code.
 
 ## The short version on the original question
