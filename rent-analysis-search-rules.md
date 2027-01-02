@@ -1,5 +1,5 @@
 # Rental search rules
-Revision 5.4 — 1 January 2027. Supersedes Revision 5.3/5.2/5.1/5 (same day) and Revision 4; see git history.
+Revision 5.5 — 1 January 2027. Supersedes Revision 5.4/5.3/5.2/5.1/5 (same day) and Revision 4; see git history.
 
 ## Strategy — keep growing, stay residential
 Grow by accumulating multiple small multifamily properties: target a portfolio of
@@ -34,8 +34,9 @@ Outreach (owner mail, wholesalers, agents) is owner's job; system builds target 
 4. FEMA Zone X preferred; flood hazard area rejected unless exceptional + quoted + still cash-flows.
 5. Economics/price (combined): max passing price — highest price with DSCR ≥1.20 stabilised
    AND positive cash flow after expenses — must be ≥80% of asking AND ≤$175k/door AND
-   cash-in at that price ≤$150k. Below 80% of ask, only with motivated seller, and never below 70% of asking — deeper discount = deeply overpriced, drop it:
-   60+ days on market, a price cut, or bank-owned/estate sale. Rent 0.8% is a screen, not the gate.
+   cash-in at that price ≤$150k. Below 80% of ask, only with motivated seller
+   (60+ days on market, a price cut, or bank-owned/estate sale), and never below 70% of asking —
+   deeper discount = deeply overpriced, drop it. Rent 0.8% is a screen, not the gate.
    DSCR defined: stabilised monthly rent ÷ (mortgage P&I + monthly tax + monthly insurance).
 
 ## Pre-offer checklist (required before offer, NOT daily-search rejects)
