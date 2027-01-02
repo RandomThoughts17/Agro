@@ -63,3 +63,4 @@ Zillow alone is not sufficient.
 - Cash-in $100–150k is per property total (down + closing + immediate repairs), separate from $/door price. Pair = roughly $200–300k total, stagger closings, 6mo reserves/property separate.
 - Divided STATE highway counts under the <5mi gate (Hunters Ridge SC-642 passes highway gate, scored below interstate).
 - Weighting A15/B25/C35/D15/E10 approved; Mindy may tune weighting and report back.
+- Cash-in screening assumption: ~30% of price (25% down + ~5% closing/prepaids/escrow buffer), Shan decision 1 Jan 2027. Make-ready/carrying/reserves separate.
