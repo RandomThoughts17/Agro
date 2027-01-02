@@ -1,5 +1,5 @@
 # Rental search rules
-Revision 5.6 — 1 January 2027. Supersedes Revision 5.5/5.4/5.3/5.2/5.1/5 (same day) and Revision 4; see git history.
+Revision 5.7 — 1 January 2027. Supersedes Revision 5.6/5.5/5.4/5.3/5.2/5.1/5 (same day) and Revision 4; see git history.
 
 ## Strategy — keep growing, stay residential
 Grow by accumulating multiple small multifamily properties: target a portfolio of
@@ -31,6 +31,10 @@ Outreach (owner mail, wholesalers, agents) is owner's job; system builds target 
 2. No D/F crime pocket at street/ZIP level (best available data; label unverified).
 3. <5 miles driving to interstate exit OR major divided/US/state highway.
    Two-lane route does not count. Divided state highway counts, scored below interstate.
+   Highway flex: 5–8 miles may pass IF rentability is proven (occupied units at market rent,
+   tight vacancy, local jobs/commuter demand) AND property is self-manageable from home base
+   (roughly ≤1 hour). Penalty −2 points, label as flex, never flex beyond 8 miles or on
+   unproven rent. Rentable beats a map rule; unrentable near a highway still fails economics.
 4. FEMA Zone X preferred; flood hazard area rejected unless exceptional + quoted + still cash-flows.
 5. Economics/price (combined): max passing price — highest price with DSCR ≥1.20 stabilised
    AND positive cash flow after expenses — must be ≥80% of asking AND ≤$175k/door AND
