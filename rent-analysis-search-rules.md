@@ -1,5 +1,5 @@
 # Rental search rules
-Revision 5.5 — 1 January 2027. Supersedes Revision 5.4/5.3/5.2/5.1/5 (same day) and Revision 4; see git history.
+Revision 5.6 — 1 January 2027. Supersedes Revision 5.5/5.4/5.3/5.2/5.1/5 (same day) and Revision 4; see git history.
 
 ## Strategy — keep growing, stay residential
 Grow by accumulating multiple small multifamily properties: target a portfolio of
@@ -91,3 +91,4 @@ county signals (tax delinquent, pre-foreclosure, probate, code violations). One 
 ## Reporting format
 Every table/chart row for a property includes a clickable listing link (address as link text).
 No property named in a table without its link.
+Include rough driving distance/time from Lambert High School, Suwanee GA (home base) for every property.
