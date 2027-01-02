@@ -1,5 +1,5 @@
 # Rental search rules
-Revision 5.3 — 1 January 2027. Supersedes Revision 5.2/5.1/5 (same day) and Revision 4; see git history.
+Revision 5.4 — 1 January 2027. Supersedes Revision 5.3/5.2/5.1/5 (same day) and Revision 4; see git history.
 
 ## Strategy — keep growing, stay residential
 Grow by accumulating multiple small multifamily properties: target a portfolio of
