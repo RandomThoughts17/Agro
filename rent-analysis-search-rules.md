@@ -86,3 +86,7 @@ county signals (tax delinquent, pre-foreclosure, probate, code violations). One 
 2. Pipeline tracking: scored once, price cuts/fall-throughs/follow-ups.
 3. Split-parcel watch: 5+ unit properties already on separate 1–4 unit parcels, twin buildings,
    condo regimes — residential-loan eligible growth.
+
+## Reporting format
+Every table/chart row for a property includes a clickable listing link (address as link text).
+No property named in a table without its link.
