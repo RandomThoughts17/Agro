@@ -1,5 +1,5 @@
 # Rental search rules
-Revision 5.1 — 1 January 2027. Supersedes Revision 5 (same day) and Revision 4; see git history.
+Revision 5.2 — 1 January 2027. Supersedes Revision 5.1/5 (same day) and Revision 4; see git history.
 
 ## Strategy — keep growing, stay residential
 Grow by accumulating multiple small multifamily properties: target a portfolio of
@@ -17,6 +17,8 @@ Outreach (owner mail, wholesalers, agents) is owner's job; system builds target 
   penalty −2 at $150–165k/door, −3 at $165–175k/door.
 - Cash-in: $100–150k per property; screening assumption ~30% of price
   (25% down + ~5% closing/prepaids/escrow). Make-ready/carrying/reserves separate.
+  Implied price cap: $150k ÷ 30% = ~$500k per property (quad ~$125k/door, triplex ~$167k/door).
+  Do not surface $600k quads as fundable; $175k/door is an absolute ceiling, cash-in cap binds first.
   Portfolio growth: stagger closings, 6 months reserves per property, watch total loan count.
 - Always show BOTH ask-price verdict AND max passing price: highest price at which
   DSCR ≥1.20 and cash flow positive after itemised expenses. Deals often only work 15–20% below ask.
@@ -30,9 +32,11 @@ Outreach (owner mail, wholesalers, agents) is owner's job; system builds target 
 3. <5 miles driving to interstate exit OR major divided/US/state highway.
    Two-lane route does not count. Divided state highway counts, scored below interstate.
 4. FEMA Zone X preferred; flood hazard area rejected unless exceptional + quoted + still cash-flows.
-5. Price ≤$175k/door at ask, OR max passing price within 20% below ask with motivated seller.
-6. Economics: DSCR ≥1.20 stabilised AND positive cash flow after itemised expenses,
-   at ask or at max passing price. Rent 0.8% is a screen, not the gate.
+5. Economics/price (combined): max passing price — highest price with DSCR ≥1.20 stabilised
+   AND positive cash flow after expenses — must be ≥80% of asking AND ≤$175k/door AND
+   cash-in at that price ≤$150k. Below 80% of ask, only with motivated seller:
+   60+ days on market, a price cut, or bank-owned/estate sale. Rent 0.8% is a screen, not the gate.
+   DSCR defined: stabilised monthly rent ÷ (mortgage P&I + monthly tax + monthly insurance).
 
 ## Pre-offer checklist (required before offer, NOT daily-search rejects)
 Legal unit count proven (zoning/CO/permit history; marketed ≠ legal; nonconforming survival in writing),
@@ -44,6 +48,8 @@ unverified caps Legal score, red-flag rejects.
 Score on all-in basis: price + make-ready estimate + carrying during lease-up (state months assumed).
 Show in-place / lease-up / stabilised separately. Vacant REO/estate gets seller-motivation points,
 condition unknowns cap Operations score until toured.
+Rehab return bar: all-in cash-in (down/closing + make-ready + holding) ≤$150k, and
+DSCR ≥1.20 reached within 6 months of closing.
 
 ## Scoring — 100 points
 ### A. Legal & Compliance — 15
@@ -61,8 +67,11 @@ Drive time / self-manage vs manager (6); loan count + reserves fit (2);
 concentration/diversification across portfolio (2); state tax/filing (1); exit liquidity 10yr (2).
 
 ## Underwriting
-Itemised expenses for finalists, no flat 35% load: tax at purchase price, insurance, HOA,
-management by distance (self 0% + leasing, manager 8–10%), vacancy 5%, capex/door, owner utilities.
+Default expense assumptions for daily search (replace with real numbers for finalists):
+tax at purchase price (GA: 40% of value × local millage; other states per their ratio/rate),
+insurance $100–125/unit/month (coastal/FL higher, quote required), capex $50–100/unit/month by age,
+vacancy 5%, HOA as listed, management by distance (self 0% + leasing, manager 8–10%), owner utilities.
+No flat 35% load.
 Stress: one unit vacant a quarter. Screening loan 25% down, 7.5%, 30 years.
 
 ## Decision bands (test one week, then lock)
